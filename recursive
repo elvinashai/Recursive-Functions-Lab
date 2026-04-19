@@ -1,0 +1,59 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+// 1. Recursive function to calculate nth harmonic number
+double harmonic(int n) {
+    if (n == 1)
+        return 1.0;
+    return 1.0 / n + harmonic(n - 1);
+}
+
+// 2. Recursive function to check palindrome
+bool isPalindrome(const string& str, int left, int right) {
+    if (left >= right)
+        return true;
+    if (str[left] != str[right])
+        return false;
+    return isPalindrome(str, left + 1, right - 1);
+}
+
+// Helper function to call palindrome check
+bool checkPalindrome(const string& str) {
+    return isPalindrome(str, 0, str.length() - 1);
+}
+
+// 3. Recursive function to print triangle
+void printTriangle(int n) {
+    if (n == 0)
+        return;
+
+    printTriangle(n - 1); // recursive call first
+
+    for (int i = 0; i < n; i++) {
+        cout << "*";
+    }
+    cout << endl;
+}
+
+// Main function to demonstrate everything
+int main() {
+    int n = 4;
+
+    // Harmonic number
+    cout << "Harmonic(" << n << ") = " << harmonic(n) << endl;
+
+    // Palindrome check
+    string word = "racecar";
+    if (checkPalindrome(word)) {
+        cout << word << " is a palindrome." << endl;
+    } else {
+        cout << word << " is NOT a palindrome." << endl;
+    }
+
+    // Triangle print
+    cout << "\nTriangle of size " << n << ":\n";
+    printTriangle(n);
+
+    return 0;
+}
